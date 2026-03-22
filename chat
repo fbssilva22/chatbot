@@ -1,0 +1,27 @@
+!pip install google-generativeai
+
+import google.generativeai as genai
+
+from google.colab import userdata
+
+GOOGLE_GEMINI_API_KEY = userdata.get("GOOGLE_GEMINI_API_KEY")
+
+genai.configure(api_key=GOOGLE_GEMINI_API_KEY )
+
+
+for m in genai.list_models():
+  if 'generateContent' in m.supported_generation_methods:
+    print(m.name)
+    
+model = genai.GenerativeModel("gemini-2.5-flash")
+
+response = model.generate_content("quanto tempo demora p fatura de osso melhorar")
+response.text
+
+chat = model.start_chat(history=[])
+prompt = input("Esperando prompt")
+
+while prompt != "fim":
+  response = chat.send_message(prompt)
+  print(response.text)
+  prompt = input("Esperando prompt")
